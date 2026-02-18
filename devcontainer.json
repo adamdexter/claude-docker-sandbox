@@ -1,0 +1,12 @@
+{
+  "name": "Claude Code Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "containerUser": "node",
+  "capAdd": ["NET_ADMIN"],
+  "mounts": [
+    "source=claude-code-config,target=/home/node/.claude,type=volume"
+  ],
+  "postStartCommand": "sudo bash /workspaces/${localWorkspaceFolderBasename}/.devcontainer/init-firewall.sh || true"
+}
